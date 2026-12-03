@@ -34,6 +34,8 @@ def self_check(text):
     prices = re.findall(r"\$[\d,]+(?:\.\d+)?", text)
     if "$55,750" not in prices:
         raise ValueError("entry must contain the specific call $55,750")
+    if prices.count("$55,750") != 1:
+        raise ValueError("entry must contain exactly one $55,750 call")
     if re.search(r"\$[\d,]+(?:\.\d+)?\s*[-–—]\s*\$", text):
         raise ValueError("entry contains a price range")
     if re.search(r"between\s+\$", text, re.IGNORECASE):
